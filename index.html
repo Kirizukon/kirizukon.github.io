@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bryan Corret / Analyste SOC / DevSecOps</title>
-<meta name="description" content="Bryan Corret, analyste SOC / DevSecOps. Apprenti systèmes &amp; réseaux au SDIS 28, Mastère Expert Cybersécurité. Huit projets : SIEM, durcissement Active Directory, CI DevSecOps.">
+<meta name="description" content="Bryan Corret, analyste SOC / DevSecOps. Apprenti systèmes &amp; réseaux au SDIS 28, Mastère Expert Cybersécurité à Oteria. Projets SOC, durcissement Active Directory, CI/CD sécurisée.">
 <meta name="theme-color" content="#f4f4f2">
 <link rel="canonical" href="https://kirizukon.xyz/">
 <meta property="og:title" content="Bryan Corret / Analyste SOC / DevSecOps">
-<meta property="og:description" content="Détection, durcissement, DevSecOps. Huit projets livrés. Disponible en CDI en octobre 2027.">
+<meta property="og:description" content="Détection, durcissement, DevSecOps. Disponible en CDI à partir d&rsquo;octobre 2027.">
 <meta property="og:url" content="https://kirizukon.xyz/">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f4f4f2'/%3E%3Cg fill='%230a0a0a'%3E%3Ccircle cx='8' cy='8' r='2.4'/%3E%3Ccircle cx='16' cy='8' r='2.4'/%3E%3Ccircle cx='8' cy='16' r='2.4'/%3E%3Ccircle cx='8' cy='24' r='2.4'/%3E%3Ccircle cx='16' cy='24' r='2.4'/%3E%3C/g%3E%3Ccircle cx='24' cy='16' r='2.4' fill='%23d71921'/%3E%3C/svg%3E">
@@ -32,7 +32,7 @@
   </a>
   <nav class="nav" aria-label="Sections">
     <a href="#projets"><i>01</i>Projets</a>
-    <a href="#xp"><i>02</i>XP pro</a>
+    <a href="#xp"><i>02</i>Expériences</a>
     <a href="#formation"><i>03</i>Formation</a>
     <a href="#certifications"><i>04</i>Certifications</a>
     <a href="#competences"><i>05</i>Compétences</a>
@@ -92,9 +92,10 @@
           <svg class="i x"><use href="#i-plus"/></svg>
         </summary>
         <div class="body">
-          <p>POC SOC blue team monté de bout en bout sur hyperviseur CloudStack. Défense en profondeur : OPNsense en frontal, WAF Nginx + ModSecurity, puis cibles Docker vulnérables. Le SIEM Wazuh est alimenté par Suricata, le WAF, le pare-feu et les conteneurs ; les règles de détection sont écrites à la main, corrélées et mappées MITRE ATT&amp;CK (brute-force, SQLi, scan de ports). L&rsquo;intégration Wazuh → DFIR-IRIS ouvre l&rsquo;incident automatiquement.</p>
+          <p>J&rsquo;ai monté ce laboratoire SOC sur un hyperviseur CloudStack pour travailler sur toute la chaîne de détection, depuis la génération d&rsquo;un événement jusqu&rsquo;à son traitement. OPNsense filtre le réseau en frontal, Suricata analyse le trafic et un WAF Nginx avec ModSecurity protège des cibles Docker volontairement vulnérables.</p>
+          <p>Tous ces équipements remontent leurs journaux dans Wazuh. J&rsquo;ai écrit mes propres règles de détection pour plusieurs scénarios (brute-force, injections SQL, scans de ports), que je corrèle et que je rattache aux techniques MITRE ATT&amp;CK. J&rsquo;ai ensuite relié Wazuh à DFIR-IRIS pour que chaque alerte qualifiée ouvre automatiquement un incident.</p>
           <dl class="meta">
-            <div><dt>Stack</dt><dd>Wazuh / OPNsense / ModSecurity / Suricata / DFIR-IRIS / CloudStack / Docker</dd></div>
+            <div><dt>Technologies</dt><dd>Wazuh / OPNsense / ModSecurity / Suricata / DFIR-IRIS / CloudStack / Docker</dd></div>
           </dl>
           <a class="lnk" href="/notes/projets/soc-sl1pconnect/">Notes complètes<svg class="i"><use href="#i-ne"/></svg></a>
         </div>
@@ -111,18 +112,19 @@
           <svg class="i x"><use href="#i-plus"/></svg>
         </summary>
         <div class="body">
-          <p>Conception d&rsquo;une infrastructure Active Directory sécurisée : structure AGDLP, GPO, LAPS, Credential Guard, protection ransomware via FSRM et File Screening. Chaque attaque est d&rsquo;abord démontrée, puis refermée par sa contre-mesure, et le durcissement est mesuré par un audit PingCastle avant / après.</p>
+          <p>J&rsquo;ai construit ce laboratoire pour comprendre comment certaines mauvaises configurations d&rsquo;Active Directory sont exploitées, et surtout comment les corriger. Je pars d&rsquo;un domaine volontairement vulnérable, je rejoue chaque attaque, puis je mets en place la protection qui la ferme. PingCastle me sert à comparer l&rsquo;état du domaine avant et après durcissement.</p>
           <ul class="atk">
-            <li><b>Empoisonnement LLMNR / NetBIOS</b> (Responder)</li>
-            <li><b>MitM IPv6 et relais NTLM</b></li>
-            <li><b>MitM RDP</b></li>
-            <li><b>Extraction de secrets</b> (Mimikatz)</li>
-            <li><b>Cartographie de chemins d&rsquo;attaque</b> (BloodHound)</li>
+            <li><b>Empoisonnement LLMNR / NetBIOS</b> (Responder), fermé par la désactivation des deux protocoles</li>
+            <li><b>MitM IPv6 et relais NTLM</b>, fermés par les protections contre le relais</li>
+            <li><b>MitM RDP</b>, fermé par la sécurisation des accès RDP</li>
+            <li><b>Extraction de secrets</b> (Mimikatz), limitée par LAPS et Credential Guard</li>
+            <li><b>Chemins d&rsquo;attaque</b> (BloodHound), réduits par le modèle de droits AGDLP</li>
+            <li><b>Ransomware</b>, contenu par FSRM et File Screening</li>
           </ul>
           <dl class="meta">
-            <div><dt>Stack</dt><dd>Windows Server / Active Directory / PowerShell / GPO / LAPS / FSRM</dd></div>
+            <div><dt>Technologies</dt><dd>Windows Server / Active Directory / PowerShell / GPO / LAPS / Credential Guard / FSRM / PingCastle / BloodHound</dd></div>
           </dl>
-          <p class="warn"><svg class="i"><use href="#i-warn"/></svg><span><b>Usage pédagogique.</b> Lab et techniques fournis à des fins strictement pédagogiques, sur un environnement isolé et de votre propriété. Toute utilisation illégale relève de la seule responsabilité de l&rsquo;utilisateur.</span></p>
+          <p class="warn"><svg class="i"><use href="#i-warn"/></svg><span><b>Usage pédagogique.</b> À exécuter uniquement sur un environnement isolé qui vous appartient.</span></p>
           <a class="lnk" href="Rapport.pdf">Rapport PDF<svg class="i"><use href="#i-ne"/></svg></a>
         </div>
       </details>
@@ -138,9 +140,10 @@
           <svg class="i x"><use href="#i-plus"/></svg>
         </summary>
         <div class="body">
-          <p>Application full-stack de gestion d&rsquo;enquêtes collaboratives : édition de documents en temps réel (TipTap + Yjs), templates, commentaires, historique de versions, CRUD utilisateur, authentification JWT + bcrypt et système de rôles. La chaîne DevSecOps est intégrée à la CI GitHub Actions : Semgrep (SAST), Trivy (SCA, IaC, images Docker), Gitleaks (secrets), OWASP ZAP (DAST), complétée par des hooks pre-commit.</p>
+          <p>Tracr est une application full-stack (React et FastAPI) qui permet à plusieurs personnes de travailler sur une même enquête et de partager des documents. J&rsquo;ai travaillé sur la gestion des utilisateurs, l&rsquo;authentification (JWT, bcrypt), les rôles, les commentaires et l&rsquo;historique de versions. L&rsquo;éditeur repose sur TipTap et Yjs pour la modification collaborative en temps réel.</p>
+          <p>La partie qui m&rsquo;a le plus appris est l&rsquo;intégration de la sécurité directement dans la CI GitHub Actions, plutôt qu&rsquo;à la fin du projet : Semgrep pour l&rsquo;analyse statique, Trivy pour les dépendances et les images Docker, Gitleaks pour les secrets exposés, OWASP ZAP pour les tests dynamiques, plus des hooks pre-commit en local.</p>
           <dl class="meta">
-            <div><dt>Stack</dt><dd>React / TypeScript / FastAPI / PostgreSQL / Yjs / Docker / GitHub Actions</dd></div>
+            <div><dt>Technologies</dt><dd>React / TypeScript / FastAPI / PostgreSQL / TipTap / Yjs / Docker / GitHub Actions / Semgrep / Trivy / Gitleaks / OWASP ZAP</dd></div>
           </dl>
           <a class="lnk" href="https://github.com/Tracr-Investigation/Tracr" rel="noopener" target="_blank">GitHub<svg class="i"><use href="#i-ne"/></svg></a>
         </div>
@@ -157,11 +160,11 @@
           <svg class="i x"><use href="#i-plus"/></svg>
         </summary>
         <div class="body">
-          <p>Projet en binôme. Wrapper d&rsquo;outils offensifs inspiré d&rsquo;Exegol : fuzzer maison et intégration d&rsquo;outils de pentest (Impacket, Caido…) dans un environnement Python/Docker. Architecture modulaire, orientée Red Team.</p>
+          <p>Projet réalisé en binôme, inspiré d&rsquo;Exegol. L&rsquo;idée est de regrouper plusieurs outils de sécurité offensive dans une interface en ligne de commande pour les utiliser plus facilement en environnement de test. J&rsquo;ai participé au développement du fuzzer maison et à l&rsquo;intégration d&rsquo;outils de pentest comme Impacket ou Caido. Le tout est écrit en Python et s&rsquo;appuie sur Docker pour monter l&rsquo;environnement en une commande.</p>
           <dl class="meta">
-            <div><dt>Stack</dt><dd>Python / Docker</dd></div>
+            <div><dt>Technologies</dt><dd>Python / Docker / Impacket / Caido</dd></div>
           </dl>
-          <p class="warn"><svg class="i"><use href="#i-warn"/></svg><span><b>Usage pédagogique.</b> Outil destiné à un usage pédagogique et à des tests autorisés (labs, CTF). Toute utilisation illégale relève de la seule responsabilité de l&rsquo;utilisateur.</span></p>
+          <p class="warn"><svg class="i"><use href="#i-warn"/></svg><span><b>Usage pédagogique.</b> Réservé aux labs, CTF et tests autorisés.</span></p>
           <a class="lnk" href="https://github.com/Jeremiznoo/Exegoat" rel="noopener" target="_blank">GitHub<svg class="i"><use href="#i-ne"/></svg></a>
         </div>
       </details>
@@ -177,9 +180,9 @@
           <svg class="i x"><use href="#i-plus"/></svg>
         </summary>
         <div class="body">
-          <p>Application Android en Kotlin pour exploiter des capacités offensives Red Team sans dispositif physique. Inspiré du Flipper Zero.</p>
+          <p>Application Android que je développe en Kotlin, inspirée du Flipper Zero : l&rsquo;objectif est de regrouper certaines fonctions de sécurité dans un simple téléphone, sans matériel dédié. Je travaille sur l&rsquo;architecture (MVVM) et l&rsquo;interface en Jetpack Compose, et c&rsquo;est surtout pour moi un terrain d&rsquo;apprentissage du développement mobile.</p>
           <dl class="meta">
-            <div><dt>Stack</dt><dd>Kotlin</dd></div>
+            <div><dt>Technologies</dt><dd>Kotlin / Android / Jetpack Compose / MVVM</dd></div>
           </dl>
           <a class="lnk" href="https://github.com/Jeremiznoo/Flipperdroid" rel="noopener" target="_blank">GitHub<svg class="i"><use href="#i-ne"/></svg></a>
         </div>
@@ -196,9 +199,9 @@
           <svg class="i x"><use href="#i-plus"/></svg>
         </summary>
         <div class="body">
-          <p>Système de détection d&rsquo;intrusion réseau en Python : analyse du trafic en temps réel, détection de motifs suspects et génération d&rsquo;alertes.</p>
+          <p>Petit IDS réseau écrit en Python avec Scapy. Le programme lit les paquets en temps réel et repère les scans SYN, FIN, NULL et Xmas, ainsi que les floods SYN et ICMP, à partir de compteurs et de seuils configurables sur une fenêtre de temps. C&rsquo;est le projet qui m&rsquo;a fait vraiment comprendre comment sont construits les paquets et sur quoi reposent les détections.</p>
           <dl class="meta">
-            <div><dt>Stack</dt><dd>Python</dd></div>
+            <div><dt>Technologies</dt><dd>Python / Scapy</dd></div>
           </dl>
           <a class="lnk" href="https://github.com/Kirizukon/NIDS-python" rel="noopener" target="_blank">GitHub<svg class="i"><use href="#i-ne"/></svg></a>
         </div>
@@ -214,10 +217,10 @@
           <svg class="i x"><use href="#i-plus"/></svg>
         </summary>
         <div class="body">
-          <p>Sécurisation de bout en bout du système d&rsquo;information d&rsquo;un centre hospitalier, des exigences jusqu&rsquo;à la maquette qui les démontre. Trois volets : un <b>dossier d&rsquo;architecture technique</b> (classification des données, zones de confiance et matrice de flux en refus par défaut, exigences réglementaires, authentification et PKI, plan de durcissement) ; une <b>analyse de risque</b> adossée aux 42 mesures du guide d&rsquo;hygiène ANSSI, avec la posture actuelle et la posture cible cartographiées dans MITRE ATT&amp;CK Navigator ; une <b>preuve de concept</b> sur maquette de cinq machines.</p>
-          <p>Sur la maquette : segmentation et règles de filtrage sur OPNsense, domaine Active Directory en modèle de niveaux (tiering), 18 GPO liées par unité d&rsquo;organisation avec la baseline en dernier rang, Protected Users, stratégies de mot de passe granulaires, suppression de WDigest, protection LSA, abandon de NTLMv1, pare-feu du poste par GPO, procédure de bris de glace tracée et alertée, PKI racine et émettrice sous OpenSSL, durcissement Linux du serveur applicatif. Les durcissements sont portés par des scripts PowerShell idempotents, dont un contrôle d&rsquo;écart rejouable, et chaque mesure est prouvée (HardeningKitty, gpresult, auditpol).</p>
+          <p>Projet d&rsquo;architecture et de sécurisation du système d&rsquo;information d&rsquo;un centre hospitalier fictif. Je suis parti des besoins et des risques pour définir une architecture cible, puis je l&rsquo;ai démontrée sur une maquette. Le travail se découpe en trois parties : un <b>dossier d&rsquo;architecture</b> (classification des données, zones de confiance, matrice de flux en refus par défaut, authentification et PKI), une <b>analyse de risques</b> appuyée sur les 42 mesures du guide d&rsquo;hygiène ANSSI, avec la posture actuelle et la posture cible placées dans MITRE ATT&amp;CK Navigator, et une <b>maquette de cinq machines</b>.</p>
+          <p>Sur la maquette, j&rsquo;ai fait la segmentation et le filtrage sur OPNsense, puis monté un domaine Active Directory en modèle d&rsquo;administration par niveaux : 18 GPO liées par unité d&rsquo;organisation, Protected Users, stratégies de mot de passe granulaires, suppression de WDigest, protection LSA, abandon de NTLMv1, pare-feu du poste par GPO, procédure de bris de glace tracée. J&rsquo;ai aussi monté une PKI racine et émettrice sous OpenSSL et durci le serveur applicatif Linux. Les durcissements sont automatisés en PowerShell, avec un contrôle d&rsquo;écart rejouable pour vérifier que la configuration attendue reste appliquée (HardeningKitty, gpresult, auditpol).</p>
           <dl class="meta">
-            <div><dt>Stack</dt><dd>OPNsense / Windows Server / Active Directory / GPO / PowerShell / PKI OpenSSL / Debian / Rocky / PostgreSQL / MITRE ATT&amp;CK Navigator</dd></div>
+            <div><dt>Technologies</dt><dd>OPNsense / Windows Server / Active Directory / GPO / PowerShell / PKI OpenSSL / Debian / Rocky / PostgreSQL / MITRE ATT&amp;CK Navigator</dd></div>
             <div><dt>Référentiels</dt><dd>Guide d&rsquo;hygiène ANSSI (42 mesures) / CIS Benchmarks / MITRE ATT&amp;CK</dd></div>
           </dl>
           <a class="lnk" href="rapport-chu-sante.pdf">Rapport PDF<svg class="i"><use href="#i-ne"/></svg></a>
@@ -235,9 +238,12 @@
           <svg class="i x"><use href="#i-plus"/></svg>
         </summary>
         <div class="body">
-          <p>Laboratoire d&rsquo;attaque de la sécurité du transport HTTPS, conçu et construit de bout en bout : onze challenges de type capture-the-flag, deux d&rsquo;échauffement (OpenSSL, Scapy), un d&rsquo;interception en clair qui installe la posture d&rsquo;attaquant réseau, puis huit qui mettent en défaut, de façon contrôlée, une propriété distincte de TLS : confidentialité, intégrité, authentification du pair.</p>
-          <p>Le modèle de menace est l&rsquo;attaquant réseau actif (Dolev-Yao) placé en homme du milieu par empoisonnement ARP. Chaque pile cible est volontairement vulnérable (échange RSA sans confidentialité persistante, DHE export 512 bits, SSL 3.0, TLS 1.0 en CBC, OpenSSL 1.0.1f), et chaque attaque est refermée par sa contre-mesure normative : validation RFC 5280, ECDHE, groupes DH d&rsquo;au moins 2048 bits, HSTS, <code>TLS_FALLBACK_SCSV</code>, découpage 1/n-1. Principe de conception : le portail applicatif n&rsquo;est jamais cassé au niveau applicatif, la faille est toujours dans la couche de transport posée devant lui. J&rsquo;ai écrit l&rsquo;oracle de padding POODLE en Python, et le laboratoire se déploie seul (Docker Compose, Ansible, Packer, Makefile) avec son guide étudiant.</p>
-          <p class="warn"><svg class="i"><use href="#i-warn"/></svg><span><b>Usage pédagogique.</b> Le laboratoire embarque volontairement des piles TLS vulnérables. Il doit tourner exclusivement sur un réseau isolé, jamais routable vers un réseau de production ni vers Internet.</span></p>
+          <p>J&rsquo;ai conçu un laboratoire de onze challenges pour étudier ce qui se passe quand une connexion HTTPS repose sur des mécanismes obsolètes ou mal configurés. Deux challenges d&rsquo;échauffement (OpenSSL, Scapy), un d&rsquo;interception en clair pour se mettre dans la peau d&rsquo;un attaquant réseau, puis huit qui cassent chacun une propriété de TLS : confidentialité, intégrité ou authentification du pair.</p>
+          <p>L&rsquo;attaquant est placé en homme du milieu par empoisonnement ARP. Chaque cible est volontairement vulnérable (échange RSA sans confidentialité persistante, DHE export 512 bits, SSL 3.0, TLS 1.0 en CBC, OpenSSL 1.0.1f) et chaque attaque est refermée par sa contre-mesure : validation RFC 5280, ECDHE, groupes DH d&rsquo;au moins 2048 bits, HSTS, <code>TLS_FALLBACK_SCSV</code>, découpage 1/n-1. J&rsquo;ai écrit l&rsquo;oracle de padding POODLE en Python, et le laboratoire se déploie tout seul avec Docker Compose, Ansible et Packer. Chaque challenge est livré avec l&rsquo;explication de la faille et de sa correction.</p>
+          <dl class="meta">
+            <div><dt>Technologies</dt><dd>TLS / OpenSSL / Python / Scapy / Docker / Ansible / Packer</dd></div>
+          </dl>
+          <p class="warn"><svg class="i"><use href="#i-warn"/></svg><span><b>Usage pédagogique.</b> Piles TLS volontairement vulnérables : à exécuter uniquement sur un réseau isolé.</span></p>
           <div class="lnks">
             <a class="lnk" href="rapport-labo-tls.pdf">Rapport PDF<svg class="i"><use href="#i-ne"/></svg></a>
             <a class="lnk" href="https://github.com/TheOneChasingSomething/Mitm_TLS_CTF_Lab" rel="noopener" target="_blank">GitHub<svg class="i"><use href="#i-ne"/></svg></a>
@@ -250,7 +256,7 @@
 
 <section class="sec" id="xp">
   <div class="sec-hd">
-    <h2>XP pro</h2>
+    <h2>Expériences professionnelles</h2>
   </div>
 
   <article class="post">
@@ -261,23 +267,25 @@
     <div class="post-c">
       <h3>Apprenti systèmes &amp; réseaux</h3>
       <p class="org">SDIS 28 / Chartres, service départemental d&rsquo;incendie et de secours</p>
+      <p>Je participe à l&rsquo;administration et à la sécurisation des infrastructures utilisées par les services administratifs et opérationnels, dont celles qui portent le traitement des appels d&rsquo;urgence. Ce sont des systèmes en production, avec les contraintes de disponibilité que cela implique.</p>
       <ul class="pts">
-        <li>Sécurisation des infrastructures administratives et opérationnelles, dont celles qui portent le traitement des appels d’urgence.
+        <li>Active Directory et AD CS
           <ul>
-            <li>Active Directory : migration, refonte des comptes d&rsquo;administration, gestion des droits, audit (ORADAD, scripts PowerShell) et durcissement AD et ADCS.</li>
+            <li>Participation à la migration et à la refonte du domaine, revue des comptes d&rsquo;administration et gestion des droits.</li>
+            <li>Audit et durcissement avec ORADAD et des scripts PowerShell écrits en interne.</li>
+          </ul>
+        </li>
+        <li>Maintien en condition de sécurité du parc
+          <ul>
+            <li>Déploiement des correctifs et des politiques de durcissement, recette sur un périmètre pilote avant généralisation.</li>
+            <li>Prise en compte des contraintes métier : versions validées par les éditeurs, services opérationnels à maintenir disponibles.</li>
             <li>Migration des sites IIS vers Apache2.</li>
           </ul>
         </li>
-        <li>Maintien en condition de sécurité du parc.
-          <ul>
-            <li>Application des correctifs et des politiques de durcissement.</li>
-            <li>Contraintes des applications métier : versions validées par l&rsquo;éditeur, services opérationnels qui doivent rester disponibles.</li>
-            <li>Recette sur un périmètre pilote avant généralisation.</li>
-          </ul>
-        </li>
-        <li>Rédaction de la politique de sécurité des systèmes d&rsquo;information (PSSI).</li>
-        <li>Sensibilisation cybersécurité : campagnes de phishing (Gophish), politique de mots de passe.</li>
-        <li>Support technique niveau 2 et 3.</li>
+        <li>Administration de la console EDR ESET PROTECT et traitement des incidents remontés.</li>
+        <li>Participation à la rédaction de la politique de sécurité des systèmes d&rsquo;information (PSSI).</li>
+        <li>Sensibilisation : campagnes de phishing avec Gophish, travail sur la politique de mots de passe.</li>
+        <li>Support technique de niveaux 2 et 3.</li>
       </ul>
     </div>
   </article>
@@ -289,10 +297,11 @@
     <div class="post-c">
       <h3>Apprenti développeur Talend</h3>
       <p class="org">GFPTECH / Chartres</p>
+      <p>Deux ans sur des traitements de données avec Talend, dans un contexte d&rsquo;assurance santé. C&rsquo;est là que j&rsquo;ai appris à travailler sur des flux automatisés en entreprise et sur les contraintes de qualité des données.</p>
       <ul class="pts">
-        <li>Insertion et extraction de données (ETL).</li>
-        <li>Conception et optimisation de jobs Talend.</li>
-        <li>Création d&rsquo;applications décisionnelles (BI).</li>
+        <li>Développement de flux d&rsquo;extraction et d&rsquo;intégration de données (ETL).</li>
+        <li>Création, maintenance et optimisation de jobs Talend.</li>
+        <li>Participation au développement d&rsquo;applications décisionnelles (BI) sous QlikSense.</li>
       </ul>
     </div>
   </article>
@@ -312,7 +321,7 @@
     <div class="post-c">
       <h3>Mastère Expert en Cybersécurité</h3>
       <p class="org">Oteria / Gennevilliers / titre RNCP39999</p>
-      <p>Alternance DevSecOps, une semaine d&rsquo;école pour trois semaines en entreprise. B3 validé, M1 validé, M2 blue team en cours.</p>
+      <p>Formation en alternance (une semaine d&rsquo;école pour trois en entreprise), avec une majeure Blue Team en deuxième année de mastère. B3 et M1 validés, M2 en cours. Le cursus couvre la sécurité offensive et défensive, l&rsquo;administration des infrastructures et l&rsquo;analyse des incidents.</p>
       <details class="prog">
         <summary>Programme<svg class="i x"><use href="#i-plus"/></svg></summary>
         <div class="body">
@@ -338,7 +347,7 @@
     <div class="post-c">
       <h3>BUT Informatique</h3>
       <p class="org">IUT d&rsquo;Orléans / bac +3</p>
-      <p>Développement, réseaux, bases de données, conception logicielle.</p>
+      <p>Trois ans en alternance, du développement logiciel aux systèmes et réseaux, en passant par les bases de données.</p>
       <details class="prog">
         <summary>Programme<svg class="i x"><use href="#i-plus"/></svg></summary>
         <div class="body">
@@ -364,7 +373,7 @@
     <div class="post-c">
       <h3>Baccalauréat STI2D / option SIN</h3>
       <p class="org">Lycée Émile Zola / Châteaudun / mention assez bien</p>
-      <p>Systèmes d&rsquo;information et numérique.</p>
+      <p>Mon premier contact avec la programmation, l&rsquo;électronique et les réseaux.</p>
       <details class="prog">
         <summary>Programme<svg class="i x"><use href="#i-plus"/></svg></summary>
         <div class="body">
@@ -391,13 +400,13 @@
     <li>
       <span class="c-n">( C1 )</span>
       <span class="c-t">HTB CDSA</span>
-      <span class="c-d">Certified Defensive Security Analyst / Hack The Box. SOC, détection, réponse à incident.</span>
+      <span class="c-d">Certified Defensive Security Analyst / Hack The Box. Préparation orientée Blue Team : analyse de journaux, détection, investigation et réponse à incident.</span>
       <span class="c-s"><span class="dot" aria-hidden="true"></span>En cours</span>
     </li>
     <li>
       <span class="c-n">( C2 )</span>
       <span class="c-t">TOEIC</span>
-      <span class="c-d">Test of English for International Communication / ETS. Niveau visé : B2 confirmé.</span>
+      <span class="c-d">Test of English for International Communication / ETS. Objectif : confirmer un niveau B2.</span>
       <span class="c-s"><span class="dot" aria-hidden="true"></span>En cours</span>
     </li>
   </ul>
@@ -432,7 +441,7 @@
 <footer id="contact">
   <div>
     <a class="ft-mail js-mail" href="mailto:bryan.corret@gmail.com"><span class="js-mail-text">bryan.corret@gmail.com</span><svg class="i"><use href="#i-mail"/></svg></a>
-    <p class="ft-note">disponible en CDI à partir d&rsquo;octobre 2027, comme analyste SOC / DevSecOps. France, Luxembourg, Suisse romande.</p>
+    <p class="ft-note">Je cherche un CDI à partir d&rsquo;octobre 2027, en analyse SOC ou en DevSecOps. Mobilité : France, Luxembourg, Suisse romande.</p>
   </div>
   <div class="ft-r">
     <a href="https://github.com/Kirizukon" rel="me noopener" target="_blank">GitHub<svg class="i"><use href="#i-ne"/></svg></a>
